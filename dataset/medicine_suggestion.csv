@@ -1,0 +1,42 @@
+Disease,Medicine_1,Medicine_2,Medicine_3,Medicine_4
+Drug Reaction,antihistamine,corticosteroid,epinephrine,supportive care
+Malaria,artemisinin,quinine,atovaquone,doxycycline
+Allergy,antihistamine,corticosteroid,decongestant,leukotriene inhibitor
+Hypothyroidism,levothyroxine,T3 supplement,iodine supplement,synthetic hormone
+Psoriasis,topical corticosteroid,retinoid,calcineurin inhibitor,methotrexate
+GERD,omeprazole,ranitidine,pantoprazole,antacid
+Chronic cholestasis,ursodeoxycholic acid,antihistamine,vitamin K,fat soluble vitamins
+hepatitis A,supportive care,vitamin E,acetaminophen,rest therapy
+Osteoarthristis,ibuprofen,acetaminophen,naproxen,celecoxib
+(vertigo) Paroymsal  Positional Vertigo,meclizine,diazepam,scopolamine,vestibular rehabilitation
+Hypoglycemia,glucose tablets,dextrose,sugar drink,emergency glucagon
+Acne,benzoyl peroxide,salicylic acid,tretinoin,doxycycline
+Diabetes ,metformin,insulin,glipizide,pioglitazone
+Impetigo,mupirocin,penicillin,cephalexin,trimethoprim
+Hypertension ,lisinopril,amlodipine,metoprolol,hydrochlorothiazide
+Peptic ulcer diseae,omeprazole,ranitidine,pantoprazole,sucralfate
+Dimorphic hemmorhoids(piles),witch hazel,hydrocortisone,phenylephrine,docusate
+Common Cold,acetaminophen,ibuprofen,decongestant,cough suppressant
+Chicken pox,acyclovir,valacyclovir,calamine lotion,antihistamine
+Cervical spondylosis,ibuprofen,naproxen,acetaminophen,muscle relaxant
+Hyperthyroidism,propylthiouracil,methimazole,beta blocker,iodine therapy
+Urinary tract infection,amoxicillin,nitrofurantoin,ciprofloxacin,trimethoprim
+Varicose veins,diosmin,horse chestnut,flavonoids,compression therapy
+AIDS,antiretroviral therapy,protease inhibitor,nucleoside reversal,integrase inhibitor
+Paralysis (brain hemorrhage),aspirin,nimodipine,mannitol,supportive care
+Typhoid,ceftriaxone,ciprofloxacin,chloramphenicol,azithromycin
+Hepatitis B,entecavir,tenofovir,lamivudine,adefovir
+Fungal infection,fluconazole,miconazole,terbinafine,itraconazole
+Hepatitis C,sofosbuvir,ledipasvir,velpatasvir,daclatasvir
+Migraine,sumatriptan,propranolol,amitriptyline,topiramate
+Bronchial Asthma,albuterol,fluticasone,montelukast,theophylline
+Alcoholic hepatitis,corticosteroid,pentoxifylline,N-acetylcysteine,supportive care
+Jaundice,ursodeoxycholic acid,silymarin,vitamin K,S-adenosyl methionine
+Hepatitis E,supportive care,vitamin E,antiviral therapy,monitoring
+Dengue,acetaminophen,platelet transfusion,fluid therapy,supportive care
+Hepatitis D,interferon,ribavirin,supportive care,monitoring
+Heart attack,aspirin,clopidogrel,statin,beta blocker
+Pneumonia,amoxicillin,azithromycin,ceftriaxone,respiratory support
+Arthritis,ibuprofen,methotrexate,biologics,corticosteroid
+Gastroenteritis,ondansetron,loperamide,fluid replacement,electrolytes
+Tuberculosis,isoniazid,rifampicin,pyrazinamide,ethambutol

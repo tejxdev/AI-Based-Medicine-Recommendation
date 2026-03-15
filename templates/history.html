@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="doctor-advice" style="background:#fff3cd;color:#856404;padding:10px;border:1px solid #ffeeba;margin-bottom:15px;border-radius:5px;">
+        <strong>Warning:</strong> This system provides only suggestions. Please consult a doctor before taking medicine.
+    </div>
+    <h2>{{ username }}'s Prediction History</h2>
+    <a href="/">Home</a> | <a href="/logout">Logout</a>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Prediction</th>
+            <th>Symptoms</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for pred, symptoms, ts in records %}
+        <tr>
+            <td>{{ pred }}</td>
+            <td>{{ symptoms }}</td>
+            <td>{{ ts }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% if not records %}
+    <p>No history found.</p>
+    {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medicine Recommendation</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div class="container">
+    <div class="doctor-advice" style="background:#fff3cd;color:#856404;padding:10px;border:1px solid #ffeeba;margin-bottom:15px;border-radius:5px;">
+        <strong>Warning:</strong> This system provides only suggestions. Please consult a doctor before taking medicine.
+    </div>
+    <div style="float:right;">
+        {% if username %}
+            Welcome, {{ username }} |
+            <a href="/history">History</a> |
+            {% if is_admin %}
+                <a href="/admin">Admin</a> |
+            {% endif %}
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a> |
+            <a href="/register">Register</a>
+        {% endif %}
+    </div>
+    <h1>AI Medicine Recommendation System</h1>
+    <form action="/predict" method="post">
+        <div class="search-container">
+            <label for="symptom-search">Search symptoms:</label>
+            <div class="search-wrapper">
+                <input type="text" id="symptom-search" placeholder="Type to search..." onkeyup="showSuggestions()">
+                <div id="suggestions-dropdown" class="suggestions-dropdown"></div>
+            </div>
+        </div>
+
+        <div class="select-container">
+            <label for="symptoms">Selected symptoms:</label>
+            <select name="symptoms" id="symptoms" multiple size="10">
+                {% for s in symptoms %}
+                <option value="{{ s }}">{{ s.replace('_',' ') }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="predict-button" type="submit">Predict</button>
+    </form>
+
+{% if prediction_text %}
+<h2>{{ prediction_text }}</h2>
+<div id="details">
+    <h3>Description</h3>
+    <p>{{ description }}</p>
+
+    <h3>Precautions</h3>
+    <ul>
+        {% for p in precautions %}
+        <li>{{ p }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Medicine Recommendation</h3>
+    <ul>
+        {% if medicines %}
+            {% for m in medicines %}
+            <li>{{ m }}</li>
+            {% endfor %}
+        {% else %}
+        <li>Consult a doctor for specific medicine recommendations</li>
+        {% endif %}
+    </ul>
+
+    <h3>Diet Suggestion</h3>
+    <ul>
+        {% if diet_items %}
+            {% for d in diet_items %}
+            <li>{{ d }}</li>
+            {% endfor %}
+        {% else %}
+        <li>Consult a nutritionist for personalized diet plans</li>
+        {% endif %}
+    </ul>
+</div>
+{% endif %}
+
+<script>
+var allSymptoms = [
+    {% for s in symptoms %}
+    '{{ s }}',
+    {% endfor %}
+];
+
+function showSuggestions() {
+    var input = document.getElementById('symptom-search');
+    var filter = input.value.toLowerCase().trim();
+    var dropdown = document.getElementById('suggestions-dropdown');
+    
+    if (!filter) {
+        dropdown.innerHTML = '';
+        dropdown.style.display = 'none';
+        return;
+    }
+    
+    var matches = allSymptoms.filter(function(symptom) {
+        return symptom.toLowerCase().includes(filter);
+    });
+    
+    if (matches.length === 0) {
+        dropdown.innerHTML = '<div class="no-match">No symptoms found</div>';
+        dropdown.style.display = 'block';
+        return;
+    }
+    
+    dropdown.innerHTML = matches.map(function(symptom) {
+        return '<div class="suggestion-item" onclick="selectSymptom(\'' + symptom + '\')">'
+            + symptom.replace(/_/g, ' ') + '</div>';
+    }).join('');
+    dropdown.style.display = 'block';
+}
+
+function selectSymptom(symptom) {
+    var select = document.getElementById('symptoms');
+    var alreadySelected = Array.from(select.options).some(opt => opt.value === symptom);
+    
+    if (!alreadySelected) {
+        var option = document.createElement('option');
+        option.value = symptom;
+        option.text = symptom.replace(/_/g, ' ');
+        option.selected = true;
+        select.appendChild(option);
+    } else {
+        // If already exists, just select it
+        Array.from(select.options).forEach(opt => {
+            if (opt.value === symptom) opt.selected = true;
+        });
+    }
+    
+    // Clear search
+    document.getElementById('symptom-search').value = '';
+    document.getElementById('suggestions-dropdown').style.display = 'none';
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(event) {
+    var dropdown = document.getElementById('suggestions-dropdown');
+    var searchBox = document.getElementById('symptom-search');
+    if (!event.target.closest('.search-wrapper')) {
+        dropdown.style.display = 'none';
+    }
+});
+</script>
+
+</body>
+</html>

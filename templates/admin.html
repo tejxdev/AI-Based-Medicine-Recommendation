@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, {{ username }}. Use this page to manage users and view overall prediction history.</p>
+
+    <h3>Registered Users</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+        {% for user_id, username, is_admin in users %}
+        <tr>
+            <td>{{ username }}</td>
+            <td>{{ 'Admin' if is_admin else 'User' }}</td>
+            <td>
+                {% if username != session.get('username') %}
+                <form method="post" action="/admin/delete_user" style="display:inline;">
+                    <input type="hidden" name="user_id" value="{{ user_id }}">
+                    <button type="submit" onclick="return confirm('Delete this user?');">Delete</button>
+                </form>
+                <form method="post" action="/admin/toggle_admin" style="display:inline; margin-left:8px;">
+                    <input type="hidden" name="user_id" value="{{ user_id }}">
+                    <button type="submit">{{ 'Revoke admin' if is_admin else 'Make admin' }}</button>
+                </form>
+                {% else %}
+                (you)
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>All Prediction History</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Username</th>
+            <th>Prediction</th>
+            <th>Symptoms</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for user, prediction, symptoms, ts in history %}
+        <tr>
+            <td>{{ user }}</td>
+            <td>{{ prediction }}</td>
+            <td>{{ symptoms }}</td>
+            <td>{{ ts }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="/">Back to Home</a> | <a href="/logout">Logout</a></p>
+</div>
+</body>
+</html>
